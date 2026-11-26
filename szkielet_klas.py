@@ -2,12 +2,20 @@
 # Dzieki temu SesjaTreningowa bedzie tylko "szablonem" - nie bedzie ogolnej sesji,
 # tylko zawsze konkretny rodzaj treningu jak w klasach dzieciach.
 from abc import ABC
+from datetime import date
 
 # KLASA BAZOWA czyli rodzic - tu trafia cechy wspolne dla kazdego treningu
 # np. data, czas trwania w minutach, notatka
 # powinna miecto co inne klasy: czas treningu, date, mozliwosc notatki o treningu
 class SesjaTreningowa(ABC):
-    pass
+def __init__(self, czas_minuty: int, data: date | None = None, notatka: str = ""):
+        if czas_minuty <= 0:
+            raise ValueError("Czas treningu musi byc wiekszy od 0.")
+
+        self.czas_minuty = czas_minuty
+        self.data = data if data is not None else date.today()
+        self.notatka = notatka
+
 # to bedzie KOMPOZYCJA, ani nie jest rodzicem ani nie dziedziczy po nim
 class Ksiazka:
     def __init__(self, tytul: str, jednostka: str, cel: int): # jednostka to dla partii komentowanych strony, dla taktyki zadania, a cel ile stron lub zadan w ksiazce
@@ -47,19 +55,70 @@ class Ksiazka:
 # w srodku kazdej klasy dziecko tylko to, co jest specyficzne dla danego treningu.
 
 class Debiuty(SesjaTreningowa):
-    pass
+    def __init__(
+        self,
+        czas_minuty: int,
+        kolor: str,
+        nazwa_wariantu: str,
+        data: date | None = None,
+        notatka: str = "",
+    ):
+        # wywołanie konstruktora rodzica do basic uzupelnienia
+        super().__init__(czas_minuty, data, notatka)
+
+        kolor_norm = kolor.lower()
+        if kolor_norm not in ("biale", "czarne"):
+            raise ValueError("Kolor musi byc 'biale' albo 'czarne'.")
+
+        self.kolor = kolor_norm
+        self.nazwa_wariantu = nazwa_wariantu
 
 class ZadaniaTaktyka(SesjaTreningowa):
-    pass
+    def __init__(
+        self,
+        czas_minuty: int,
+        ksiazka: Ksiazka | None = None,
+        data: date | None = None,
+        notatka: str = "",
+    ):
+        super().__init__(czas_minuty, data, notatka)
+        self.ksiazka = ksiazka
 
 class ZadaniaGraPozycyjna(SesjaTreningowa):
-    pass
+    class ZadaniaGraPozycyjna(SesjaTreningowa):
+    def __init__(
+        self,
+        czas_minuty: int,
+        ksiazka: Ksiazka | None = None,
+        data: date | None = None,
+        notatka: str = "",
+    ):
+        super().__init__(czas_minuty, data, notatka)
+        self.ksiazka = ksiazka
 
 class ZadaniaKoncowki(SesjaTreningowa):
-    pass
+    class ZadaniaGraPozycyjna(SesjaTreningowa):
+    def __init__(
+        self,
+        czas_minuty: int,
+        ksiazka: Ksiazka | None = None,
+        data: date | None = None,
+        notatka: str = "",
+    ):
+        super().__init__(czas_minuty, data, notatka)
+        self.ksiazka = ksiazka
 
 class PartieSkomentowane(SesjaTreningowa):
-    pass
+    class ZadaniaGraPozycyjna(SesjaTreningowa):
+    def __init__(
+        self,
+        czas_minuty: int,
+        ksiazka: Ksiazka | None = None,
+        data: date | None = None,
+        notatka: str = "",
+    ):
+        super().__init__(czas_minuty, data, notatka)
+        self.ksiazka = ksiazka
 
 class PartieTreningowe(SesjaTreningowa):
     pass
