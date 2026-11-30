@@ -8,3 +8,11 @@ Aplikacja do planowania i śledzenia postępów w treningu szachowym
 - Ustawianie na szachownicy pozycji ze zdjęcia.
 ## Zastosowanie koncepcji obiektowych
 - Abstrakcja - stworzyłam klasę bazową abstrakcyjną SesjaTreningowa(ABC) z metodą abstrakcyjną kategoria(). Dzięki temu nie można stworzyć sesji treningowej, w której nie podaje się typu treningu, więc później w końcowych statystykach treningu nie pojawią się tzw. śmieci, czyli kategorie nie należące do żadnego typu treningu. Python pilnuje, żeby klasy dziedziczące po SesjaTreningowa miały uzupełniony cały kontrakt - zaimplementowaną metodę kategoria().
+- Dziedziczenie - Po klasie SesjaTreningowa(ABC) dziedziczą:
+-   Debiuty(SesjaTreningowa),
+-   ZadaniaTaktyka(SesjaTreningowa),
+-   ZadaniaGraPozycyjna(SesjaTreningowa),
+-   ZadaniaKoncowki(SesjaTreningowa),
+-   PartieSkomentowane(SesjaTreningowa),
+-   PartieTreningowe(SesjaTreningowa).
+Zrobiłam tak, ponieważ wszystkie z powyższych typów treningu współdzielą czas, datę, notatkę, przeliczanie czasu z minut na godziny i zredagowanie ładnego wyświetlania opisu pojedynczej sesji. Same natomiast dopisują tylko swoje charakterystyczne cechy, jak kolor przy nauce debiutów. Dzięki temu nie trzeba powtarzać kilka razy tego samego fragmentu kodu dla każdej klasy. 
