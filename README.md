@@ -23,3 +23,5 @@ Aplikacja do planowania i śledzenia postępów w treningu szachowym
 * **Wymagana platforma:** Python 3.12+ (macOS / Linux / Windows)
 * **Uruchomienie programu:** `python3 main.py`
 * **Uruchomienie testów:** `python3 -m pytest`
+
+Wersja v0.1.0 - pierwsza wersja pośrednia.
